@@ -1,0 +1,186 @@
+/* =========================================================
+   Kafe Kampus — tema "gelas blirik"
+   Enamel putih dengan pinggiran hijau khas warung kopi.
+   ========================================================= */
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  --enamel: #f7f8f5;
+  --enamel-2: #eef2ed;
+  --blirik: #1f5a3d;
+  --blirik-2: #2f7a53;
+  --daun: #e3eee6;
+  --kopi: #2b1d14;
+  --kopi-2: #6b5a4e;
+  --saga: #a8322d;
+  --saga-muda: #f6e3e1;
+  --kunyit: #c9962b;
+  --garis: #cfdcd2;
+
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --r-enamel: 18px;
+  --r-kecil: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--enamel);
+  color: var(--kopi);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  font-stretch: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--kunyit);
+  outline-offset: 2px;
+}
+
+.container {
+  flex: 1;
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+}
+
+/* Tombol */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-stretch: 108%;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--blirik);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-primary,
+.btn-submit {
+  background: var(--blirik);
+  color: var(--enamel);
+}
+
+.btn-primary:hover,
+.btn-submit:hover {
+  background: var(--blirik-2);
+  border-color: var(--blirik-2);
+}
+
+.btn-secondary,
+.btn-ghost {
+  background: transparent;
+  color: var(--blirik);
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover {
+  background: var(--daun);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Form */
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--kopi);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--garis);
+  border-radius: var(--r-kecil);
+  background: #fff;
+  color: var(--kopi);
+  font: inherit;
+  font-weight: 500;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blirik);
+  box-shadow: 0 0 0 3px var(--daun);
+}
+
+/* Panel enamel dengan pinggiran blirik */
+.rim {
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--garis);
+  border-top: 0;
+  border-radius: var(--r-enamel);
+  overflow: hidden;
+}
+
+.rim::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background:
+    linear-gradient(var(--blirik), var(--blirik)) top / 100% 6px no-repeat,
+    linear-gradient(var(--blirik), var(--blirik)) bottom / 100% 2px no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
